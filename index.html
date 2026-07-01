@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="animaçoes/ani.css" />
+    <link rel="stylesheet" href="animaçoes/fonts.css" />
+    <title>DYNAMIC Reminder</title>
+</head>
+
+<body>
+    <div id="alerta-visual">
+        <img id="alerta-imagem" src="" alt="Lembrete!" />
+    </div>
+
+    <audio id="alerta-audio" preload="auto"></audio>
+
+    <header>
+        <div id="logo">
+            <dy_cor><h1>DYNAMIC</h1></dy_cor>
+            <re_cor><h1>Reminder</h1></re_cor>
+        </div>
+        <ul>
+            <a href="./index.html"><li>Início</li></a>
+            <a href="./edit.html"><li>Edição de Mensagem</li></a>
+            <a href="#"><li>Suporte & Sugestões</li></a>
+        </ul>
+    </header>
+
+    <main>
+        <aside>
+            <h2>COMEÇE AGORA!</h2>
+            <div class="subtexto">
+                <p>
+                    Selecione o tipo e horário para o seu lembrete e pronto!<br />
+                    Seu lembrete já será programado e daí é só esperar<br />
+                    o seu compromisso, despreocupado com o horário.
+                </p>
+            </div>
+            <div class="menu">
+                <div class="personalizado">
+                    <select id="select" name="select" onchange="verificarPersonalizado()">
+                        <option value="none"></option>
+                        <option value="Almoço">Almoço</option>
+                        <option value="Janta">Janta</option>
+                        <option value="Lanche">Lanche</option>
+                        <option value="Medicação">Medicação</option>
+                        <option value="Intervalo">Intervalo</option>
+                        <option value="Personalizado">Personalizado</option>
+                    </select>
+                    <input type="text" id="personalizado" placeholder="Digite o tipo personalizado"/>
+                </div>
+
+                <div class="caixa-horario">
+                    <select id="hora" name="hora"></select>
+                    <select id="minuto" name="minuto"></select>
+                </div>
+
+                <input type="submit" value="PRÓXIMO" onclick="salvarInfo()" />
+            </div>
+
+            <script>
+                const horaSelect = document.getElementById("hora");
+                const minutoSelect = document.getElementById("minuto");
+
+                for (let h = 0; h < 24; h++) {
+                    const hora = String(h).padStart(2, "0");
+                    const option = document.createElement("option");
+                    option.value = hora;
+                    option.textContent = hora;
+                    horaSelect.appendChild(option);
+                }
+
+                for (let m = 0; m < 60; m++) {
+                    const minuto = String(m).padStart(2, "0");
+                    const option = document.createElement("option");
+                    option.value = minuto;
+                    option.textContent = minuto;
+                    minutoSelect.appendChild(option);
+                }
+
+                function verificarPersonalizado() {
+                    const select = document.getElementById("select");
+                    const personalizadoInput = document.getElementById("personalizado");
+                    if (select.value === "Personalizado") {
+                        personalizadoInput.style.display = "block";
+                    } else {
+                        personalizadoInput.style.display = "none";
+                        personalizadoInput.value = "";
+                    }
+                }
+
+                function salvarInfo() {
+                    const select = document.getElementById("select").value;
+                    const personalizado = document.getElementById("personalizado").value;
+                    const hora = document.getElementById("hora").value;
+                    const minuto = document.getElementById("minuto").value;
+
+                    if (select === "none") {
+                        alert("Por favor, selecione um tipo de lembrete.");
+                        return;
+                    }
+
+                    let tipoFinal = select === "Personalizado" ? personalizado : select;
+
+                    if (select === "Personalizado" && tipoFinal.trim() === "") {
+                        alert("Digite um tipo de lembrete personalizado.");
+                        return;
+                    }
+
+                    const novoLembrete = {
+                        tipo: tipoFinal,
+                        hora: hora,
+                        minuto: minuto
+                    };
+
+                    const lembretes = JSON.parse(sessionStorage.getItem("menu")) || [];
+                    lembretes.push(novoLembrete);
+                    sessionStorage.setItem("menu", JSON.stringify(lembretes));
+
+                    window.location.href = "edit.html";
+                }
+            </script>
+            <script src="./lembrete.js"></script>
+            
+        </aside>
+        <article>
+            <img src="./componentes/2345yu.png" alt="pc">
+        </article>
+    </main>
+</body>
+</html>

@@ -1,0 +1,209 @@
+body {
+    margin-top: 10px;
+    background: linear-gradient(to right, rgb(36, 3, 46), rgb(3, 11, 46));
+    color: white;
+    font-family: poppinsregular;
+    max-width: 1700px;
+    padding: 15px;
+}
+
+header {
+    width: 480px;
+    background-color: rgba(228, 155, 255, 0.1);
+    height: 290px;
+    border-radius: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: row;
+}
+
+.filter {
+    margin-top: 30px;
+    width: 480px;
+    height: 480px;
+    background-color: rgba(228, 155, 255, 0.1);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.filtros {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 24px;
+}
+
+.opcao {
+    margin: 18px 32px;
+    display: flex;
+    align-items: center;
+}
+
+.opcao input[type="checkbox"] {
+    display: none;
+}
+
+.opcao label {
+    position: relative;
+    padding-left: 45px;
+    top: -15px;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 28px;
+    display: inline-block;
+    color: white;
+}
+
+.opcao label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background-color: transparent;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease;
+}
+
+.opcao input[type="checkbox"]:checked + label::before {
+    background-color: white;
+}
+
+h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    margin-left: 30px; 
+    font-family: poppinsbold;
+    font-size: 34px;
+}
+
+h4 {
+    font-family: poppinsbold;
+    font-size: 24px;
+}
+
+#logo {
+    margin-top: -10px;
+    display: flex;
+    flex-direction: row;
+    font-family: poppinsbold;
+    gap: 10px;
+    font-size: 20px;
+    margin-left: 30px;
+}
+
+li {
+    margin-left: 10px;
+    margin-bottom: 20px;
+}
+
+a {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 24px;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+.re_cor {
+    color: rgba(0, 255, 255, 0.9);
+    text-shadow: 0 4px 15px rgba(132, 255, 255, 0.4);
+}
+
+.dy_cor {
+    color: rgba(255, 120, 120, 0.952);
+    text-shadow: 0 4px 15px rgba(255, 148, 148, 0.4);
+}
+
+.conteiner {
+    display: flex;
+    flex-direction: row;
+}
+
+.area_lembretes {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-left: 30px;
+}
+
+.quadro {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 20px 20px;
+    height: 96.5px;
+    width: 354px;
+    color: white;
+    font-family: poppinslight;
+    font-size: 18px;
+    display: grid;
+    flex-direction: column;
+    gap: 12px;
+    line-height: 1.4;
+}
+
+.quadro .X {
+    background-color: rgba(0, 247, 255, 0);
+    outline: 2px solid white;
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    padding: 4px 10px; 
+    cursor: pointer;
+}
+
+button {
+    background-color: rgba(255, 0, 0, 0.7);
+    color: white;
+    font-size: 16px;
+    margin-top: -75px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+button:hover {
+    background-color: red;
+    transform: scale(1.05);
+}
+
+#alerta-visual {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  flex-direction: column;
+  padding: 20px;
+  text-align: center;
+}
+
+#alerta-imagem {
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+#alerta-visual p {
+  color: white;
+  margin-top: 20px;
+  font-size: 20px;
+  font-family: poppinsregular;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+}

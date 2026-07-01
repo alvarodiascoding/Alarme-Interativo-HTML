@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DYNAMIC Reminder</title>
+  <link rel="stylesheet" href="animaçoes/ani_edit.css" />
+  <link rel="stylesheet" href="animaçoes/fonts.css" />
+</head>
+<body>
+
+  <div id="alerta-visual">
+    <img id="alerta-imagem" src="" alt="Lembrete!" />
+  </div>
+  <audio id="alerta-audio" preload="auto"></audio>
+
+  <div class="conteiner">
+    <div class="barra_lateral">
+      <header>
+        <div id="logo">
+          <span class="dy_cor"><h1>DYNAMIC</h1></span>
+          <span class="re_cor"><h1>Reminder</h1></span>
+        </div>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./edit.html">Edição de Mensagem</a></li>
+          <li><a href="#">Suporte & Sugestões</a></li>
+        </ul>
+      </header>
+
+      <section class="filter">
+        <h3>FILTRO</h3>
+        <div class="filtros">
+          <div class="opcao"><input type="checkbox" id="opc1"><label for="opc1">Almoço</label></div>
+          <div class="opcao"><input type="checkbox" id="opc2"><label for="opc2">Janta</label></div>        
+          <div class="opcao"><input type="checkbox" id="opc3"><label for="opc3">Lanche</label></div>
+          <div class="opcao"><input type="checkbox" id="opc4"><label for="opc4">Medicação</label></div>
+          <div class="opcao"><input type="checkbox" id="opc5"><label for="opc5">Intervalo</label></div>
+          <div class="opcao"><input type="checkbox" id="opc6"><label for="opc6">Personalizado</label></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="area_lembretes" id="area-lembretes"></div>
+    <div class="area_lembretes" id="area-lembretes-n2"></div>
+    <div class="area_lembretes" id="area-lembretes-n3"></div>
+  </div>
+
+  <script>
+    const lembretes = JSON.parse(sessionStorage.getItem('menu')) || [];
+
+    const area1 = document.getElementById('area-lembretes');
+    const area2 = document.getElementById('area-lembretes-n2');
+    const area3 = document.getElementById('area-lembretes-n3');
+
+    function excluirLembrete(index) {
+      lembretes.splice(index, 1);
+      sessionStorage.setItem('menu', JSON.stringify(lembretes));
+      location.reload(); 
+    }
+
+    lembretes.forEach((dados, index) => {
+      const container = document.createElement('div');
+      container.classList.add('quadro');
+      container.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+          <strong>Lembrete: <br><br><br> Hora: ${dados.hora}:${dados.minuto}</strong>  <h4>${dados.tipo}</h4> </div>
+          <button class="X" onclick="excluirLembrete(${index})" >X</button>
+        </div>
+      `;
+      
+      if (index < 5) {
+        area1.appendChild(container);
+      } else if (index < 10) {
+        area2.appendChild(container);
+      } else {
+        area3.appendChild(container);
+      }
+    });
+  </script>
+  <script src="./lembrete.js"></script>
+
+  </body>
+</body>
+</html>
